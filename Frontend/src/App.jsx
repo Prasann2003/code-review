@@ -1,30 +1,39 @@
-import { useState, useEffect } from 'react'
-import "prismjs/themes/prism-tomorrow.css"
-import Editor from "react-simple-code-editor"
-import prism from "prismjs"
-import Markdown from "react-markdown"
-import rehypeHighlight from "rehype-highlight"
-import "highlight.js/styles/github-dark.css"
-import axios from "axios"
-import "./App.css"
+import { useState, useEffect } from "react";
+import "prismjs/themes/prism-tomorrow.css";
+import Editor from "react-simple-code-editor";
+import prism from "prismjs";
+import Markdown from "react-markdown";
+import rehypeHighlight from "rehype-highlight";
+import "highlight.js/styles/github-dark.css";
+import "./App.css";
 
 function App() {
   const [code, setCode] = useState(`function sum() {
   return 1 + 1
-}`)
-  const [review, setReview] = useState(``)
+}`);
+  const [review, setReview] = useState(``);
 
   useEffect(() => {
-    prism.highlightAll()
-  }, [])
+    prism.highlightAll();
+  }, []);
 
   async function reviewCode() {
     try {
-      const response = await axios.post('http://localhost:3000/ai/get-review', { code })
-      setReview(response.data)
+      const response = await fetch(`${process.env.REACT_APP_BACKEND_URL}/ai/get-review`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ code }),
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to fetch review");
+      }
+
+      const data = await response.json();
+      setReview(data);
     } catch (error) {
-      console.error("Error fetching review:", error)
-      setReview("Error fetching review")
+      console.error("Error fetching review:", error);
+      setReview("Error fetching review 😞");
     }
   }
 
@@ -59,7 +68,7 @@ function App() {
         <Markdown rehypePlugins={[rehypeHighlight]}>{review}</Markdown>
       </div>
     </main>
-  )
+  );
 }
 
-export default App
+export default App;
