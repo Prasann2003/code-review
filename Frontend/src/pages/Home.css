@@ -1,11 +1,11 @@
-/* Container */
+/* Global */
 .home-container {
   display: flex;
   height: 100vh;
   font-family: 'Poppins', sans-serif;
   color: #111;
   background: #f5f6fa;
-  overflow: hidden;
+  overflow-x: hidden;
 }
 
 /* Left scrollable content */
@@ -15,6 +15,22 @@
   overflow-y: auto;
   height: 100vh;
   scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(100,100,100,0.4) transparent;
+}
+
+/* Custom scrollbar */
+.home-left::-webkit-scrollbar {
+  width: 8px;
+}
+
+.home-left::-webkit-scrollbar-thumb {
+  background-color: rgba(100,100,100,0.4);
+  border-radius: 10px;
+}
+
+.home-left::-webkit-scrollbar-track {
+  background: transparent;
 }
 
 /* Hero Section */
@@ -22,83 +38,134 @@
   background: linear-gradient(135deg, #667eea, #764ba2);
   color: white;
   padding: 60px 40px;
-  border-radius: 20px;
+  border-radius: 25px;
   margin-bottom: 50px;
   text-align: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at center, rgba(255,255,255,0.15) 0%, transparent 70%);
+  animation: rotateBg 10s linear infinite;
+
+  pointer-events: none; /* <-- allow clicks to pass through */
+  z-index: 0; /* <-- behind content */
+}
+
+@keyframes rotateBg {
+  0% { transform: rotate(0deg);}
+  100% { transform: rotate(360deg);}
 }
 
 .hero h1 {
-  font-size: 3rem;
+  font-size: 3.5rem;
   margin-bottom: 20px;
+  font-weight: 700;
+  position: relative;
+  z-index: 1; /* ensure above pseudo-element */
 }
 
 .hero p {
   font-size: 1.2rem;
   line-height: 1.8;
+  position: relative;
+  z-index: 1;
 }
 
 .hero-btn button {
-  margin-top: 20px;
-  padding: 12px 30px;
+  margin-top: 30px;
+  padding: 15px 35px;
   border: none;
-  border-radius: 10px;
+  border-radius: 12px;
   font-weight: 600;
   cursor: pointer;
-  background: white;
-  color: #764ba2;
+  background: linear-gradient(135deg, #98968f, #3807b4);
+  color: white;
   font-size: 1rem;
   transition: 0.3s;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  position: relative;
+  z-index: 1; /* <-- above pseudo-element */
 }
 
 .hero-btn button:hover {
-  background: #f0f0f0;
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.25);
 }
 
 /* Features Section */
+.features {
+  margin-top: 50px;
+}
+
 .features h2 {
-  font-size: 2rem;
-  margin-bottom: 20px;
+  font-size: 2.5rem;
+  margin-bottom: 30px;
+  text-align: center;
 }
 
 .feature-cards {
   display: flex;
-  gap: 20px;
+  gap: 30px;
   flex-wrap: wrap;
+  justify-content: center;
 }
 
 .card {
   flex: 1;
   min-width: 250px;
-  background: white;
-  padding: 20px;
-  border-radius: 15px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-  transition: 0.3s;
+  background: rgba(255,255,255,0.9);
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+  transition: 0.4s;
   text-align: center;
+  backdrop-filter: blur(10px);
 }
 
 .card span {
-  font-size: 2rem;
+  font-size: 3rem;
+  display: inline-block;
+  margin-bottom: 10px;
+  background: linear-gradient(45deg, #667eea, #764ba2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .card h3 {
   margin-top: 15px;
-  margin-bottom: 10px;
+  margin-bottom: 15px;
+  font-size: 1.3rem;
+  font-weight: 600;
 }
 
 .card p {
-  font-size: 0.95rem;
+  font-size: 1rem;
   color: #555;
+  line-height: 1.5;
 }
 
 .card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 20px 45px rgba(0,0,0,0.2);
 }
 
 /* Importance Section */
 .importance {
-  margin-top: 50px;
+  margin-top: 60px;
+  padding: 40px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
 }
 
 .importance h2 {
@@ -118,67 +185,88 @@
 }
 
 .cta-section button {
-  padding: 15px 35px;
-  font-size: 1rem;
+  padding: 15px 40px;
+  font-size: 1.1rem;
   font-weight: 600;
   border: none;
-  border-radius: 12px;
-  background: linear-gradient(135deg, #667eea, #764ba2);
+  border-radius: 14px;
+  background: linear-gradient(135deg, #98968f, #3807b4);
   color: white;
   cursor: pointer;
-  transition: 0.3s;
+  transition: 0.4s;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
 }
 
 .cta-section button:hover {
-  transform: scale(1.05);
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.25);
 }
 
-/* Right Sidebar */
-.home-right {
-  flex: 1;
-  background: #1e1f29;
-  color: #fff;
-  padding: 30px;
+/* Top-right user icon */
+.top-right-user {
+  position: fixed;
+  top: 20px;
+  right: 20px;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  overflow-y: auto;
-}
-
-.login-info {
-  text-align: center;
-}
-
-.profile-pic {
-  border-radius: 50%;
-  width: 80px;
-  margin-bottom: 10px;
-}
-
-.home-right button {
-  width: 100%;
-  padding: 12px;
-  margin: 10px 0;
-  border: none;
-  border-radius: 10px;
+  gap: 10px;
   font-weight: 600;
+  color: #333;
   cursor: pointer;
-  background: linear-gradient(135deg, #667eea, #764ba2);
-  color: white;
-  transition: 0.3s;
+  z-index: 100;
+  background: white;
+  padding: 6px 12px;
+  border-radius: 30px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+  transition: transform 0.2s ease;
 }
 
-.home-right button:hover {
+.top-right-user:hover {
   transform: scale(1.05);
 }
 
 /* Footer */
 .footer-info {
-  margin-top: 60px;
+  margin-top: 80px;
   font-size: 0.9rem;
   color: #777;
+  text-align: center;
 }
 
+/* Responsive */
+@media (max-width: 1024px) {
+  .feature-cards {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .hero h1 {
+    font-size: 2.5rem;
+  }
+
+  .hero p {
+    font-size: 1.1rem;
+  }
+
+  .cta-section button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .home-left {
+    padding: 20px;
+  }
+
+  .hero {
+    padding: 40px 20px;
+  }
+
+  .importance {
+    padding: 30px 20px;
+  }
+
+  .card {
+    min-width: 100%;
+  }
+}

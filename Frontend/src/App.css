@@ -1,6 +1,6 @@
 * {
-  margin: 0%;
-  padding: 0%;
+  margin: 0;
+  padding: 0;
   box-sizing: border-box;
 }
 
@@ -9,6 +9,7 @@ body,
 #root {
   height: 100%;
   width: 100%;
+  font-family: 'Poppins', sans-serif;
 }
 
 main {
@@ -31,17 +32,26 @@ main .left {
   position: relative;
 }
 
-.left .code,
-.code pre,
-.code pre code {
+/* Container for editor + button */
+.code-container {
+  position: relative;
+  height: 100%;
+}
+
+/* Editor styling */
+.code-container .editor,
+.code-container pre,
+.code-container pre code {
   height: 100%;
   width: 100%;
   margin: 0;
   border-radius: 0.7rem;
   background-color: #0c0c0c;
+  color: #f5f5f5;
 }
 
-main .left .review {
+/* Review button styling */
+.code-container .review-button {
   position: absolute;
   bottom: 1rem;
   right: 1rem;
@@ -52,12 +62,51 @@ main .left .review {
   cursor: pointer;
   user-select: none;
   border-radius: 0.7rem;
+  border: none;
+  z-index: 10;
+  transition: 0.2s;
 }
 
+.code-container .review-button:hover {
+  background-color: rgb(180, 180, 255);
+  transform: translateY(-2px);
+}
 
+/* Right pane */
 main .right {
   background-color: #343434;
   padding: 1rem 2rem;
-  font-size: 1.5rem;
+  font-size: 1rem;
+  color: #f5f5f5;
   overflow: auto;
+  border-radius: 0.7rem;
+}
+
+/* Scrollbars */
+main .right::-webkit-scrollbar,
+main .left::-webkit-scrollbar {
+  width: 8px;
+}
+
+main .right::-webkit-scrollbar-thumb,
+main .left::-webkit-scrollbar-thumb {
+  background-color: rgba(200,200,200,0.4);
+  border-radius: 10px;
+}
+
+main .right::-webkit-scrollbar-track,
+main .left::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  main {
+    flex-direction: column;
+  }
+  main .left,
+  main .right {
+    flex-basis: 100%;
+    height: 50%;
+  }
 }

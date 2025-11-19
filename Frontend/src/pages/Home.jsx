@@ -1,5 +1,6 @@
 import './Home.css'
 import { useLocation, useNavigate } from 'react-router-dom'
+import { FaUserCircle } from 'react-icons/fa'
 
 export default function Home() {
   const location = useLocation()
@@ -7,24 +8,32 @@ export default function Home() {
   const params = new URLSearchParams(location.search)
   const role = params.get('role') || 'user'
 
-  const user = JSON.parse(localStorage.getItem('user')) || null
+  const user = JSON.parse(localStorage.getItem('user')) || { name: 'Guest' }
 
-  // Navigate to Code Review page
+  // Function to navigate to Code Review page
   const goToCodeReview = () => {
     navigate('/code-review')
   }
 
   return (
     <div className="home-container">
-      {/* Left: scrollable main content */}
+      {/* Top-right user profile */}
+      <div className="top-right-user">
+        <FaUserCircle size={32} />
+        <span>{user.name}</span>
+      </div>
+
+      {/* Left scrollable content */}
       <div className="home-left">
         {/* Hero Section */}
         <section className="hero">
           <h1>Welcome to Code Reviewer</h1>
           <p>
-            AI-powered code analysis to improve your coding skills, detect issues, and learn best practices instantly. Optimize your workflow and write cleaner code with ease.
+            AI-powered code analysis to improve your coding skills, detect issues,
+            and learn best practices instantly. Optimize your workflow and write cleaner code with ease.
           </p>
           <div className="hero-btn">
+            {/* First button */}
             <button onClick={goToCodeReview}>Start Code Review</button>
           </div>
         </section>
@@ -55,13 +64,15 @@ export default function Home() {
         <section className="importance">
           <h2>Why Code Review Matters</h2>
           <p>
-            Regular code reviews improve software quality, reduce bugs, and help teams learn collectively. Our AI tool empowers developers to maintain best practices, even when working solo.
+            Regular code reviews improve software quality, reduce bugs, and help teams learn collectively.
+            Our AI tool empowers developers to maintain best practices, even when working solo.
           </p>
         </section>
 
-        {/* Call to Action */}
+        {/* CTA Section */}
         <section className="cta-section">
           <h2>Ready to Improve Your Code?</h2>
+          {/* Second button */}
           <button onClick={goToCodeReview}>Start Reviewing Now</button>
         </section>
 
@@ -69,27 +80,6 @@ export default function Home() {
         <section className="footer-info">
           <p>© 2025 Code Reviewer. All rights reserved.</p>
         </section>
-      </div>
-
-      {/* Right: fixed sidebar for login */}
-      <div className="home-right">
-        <div className="login-info">
-          {user ? (
-            <>
-              <img src={user.picture} alt={user.name} className="profile-pic" />
-              <h3>{user.name}</h3>
-              <p>{user.email}</p>
-            </>
-          ) : (
-            <>
-              <h3>Login Options</h3>
-              <button onClick={() => navigate('/?role=admin')}>Admin Login</button>
-              <button onClick={() => navigate('/?role=user')}>User Login</button>
-              <p>Or login with Google</p>
-            </>
-          )}
-          {role === 'admin' && <p>Welcome, Admin!</p>}
-        </div>
       </div>
     </div>
   )

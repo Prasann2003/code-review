@@ -1,70 +1,178 @@
-.login-container {
+/* Full Page Layout */
+.page {
   display: flex;
-  align-items: center;
-  justify-content: center;
   height: 100vh;
-  background: linear-gradient(135deg, #1e1f29, #111);
-  font-family: "Poppins", sans-serif;
+  font-family: 'Poppins', sans-serif;
+  flex-direction: row;
+  overflow-x: hidden;
 }
 
-.login-card {
-  background: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(15px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  padding: 40px;
-  border-radius: 20px;
-  color: white;
-  text-align: center;
-  width: 360px;
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+/* Left Section - now white */
+.left-section {
+  flex: 1;
+  background: #ffffff; /* white background */
+  padding: 60px;
+  color: #4a80f0; /* blue text */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  overflow: visible; /* ensures floating animation is not cut off */
 }
 
-.login-card h1 {
+.title {
+  font-size: 48px;
+  font-weight: 700;
   margin-bottom: 10px;
+  color: #4a80f0; /* blue */
 }
 
-.login-card p {
-  margin-bottom: 20px;
-  font-size: 14px;
-  color: #ccc;
+.subtitle {
+  font-size: 18px;
+  opacity: 0.9;
+  margin-bottom: 30px;
+  color: #4a80f0; /* blue */
 }
 
-.button-group button {
+/* Floating PNG Illustration */
+.illustration {
+  width: 75%;
+  max-width: 400px;
+  margin-top: 20px;
+  animation: float 4s ease-in-out infinite;
+  background: transparent; /* no white box */
   display: block;
+}
+
+/* Floating Animation */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+  100% { transform: translateY(0px); }
+}
+
+/* Right Section - now blue */
+.right-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column; /* stack login and social box */
+  justify-content: center;
+  align-items: center;
+  background: #4a80f0; /* blue background */
+  padding: 40px 0;
+}
+
+/* Login Box */
+.login-box {
+  width: 380px;
+  background: #ffffff; /* white login box */
+  padding: 35px 40px;
+  border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+  text-align: center;
+  margin-bottom: 20px; /* space between login box and social box */
+}
+
+/* Login Box Headings */
+.login-box h2 {
+  font-size: 32px;
+  color: #1f1f1f;
+  margin-bottom: 5px;
+}
+
+.desc {
+  color: #666;
+  font-size: 15px;
+  margin-bottom: 25px;
+}
+
+/* Buttons */
+.btn {
   width: 100%;
-  margin: 10px 0;
   padding: 12px;
   border: none;
+  font-size: 16px;
   border-radius: 10px;
-  font-weight: 600;
+  margin-bottom: 15px;
   cursor: pointer;
+  transition: 0.25s;
+}
+
+.admin {
+  background: #ff5f5f;
+  color: white;
+}
+
+.admin:hover {
+  background: #e74c3c;
+}
+
+.user {
+  background: #4a80f0;
+  color: white;
+}
+
+.user:hover {
+  background: #2f61c0;
+}
+
+/* Google Login Box */
+.google-box {
+  margin-top: 10px;
+}
+
+/* Social Media Box below login box */
+.social-box {
+  background: #ffffff; /* white box */
+  padding: 15px 0;
+  border-radius: 18px;
+  width: 380px; /* same width as login box */
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+/* Quote below social media box */
+.quote {
+  margin-top: 15px;
+  color: #ffffff; /* white text */
+  font-size: 14px;
+  text-align: center;
+  opacity: 0.8;
+  font-style: italic;
+}
+
+
+/* Social media icons */
+.social-box a {
+  font-size: 24px;
+  color: #4a80f0; /* blue icons */
   transition: 0.3s;
 }
 
-.admin-btn {
-  background: linear-gradient(135deg, #ff416c, #ff4b2b);
-  color: white;
+.social-box a:hover {
+  color: #2f61c0; /* darker blue on hover */
 }
 
-.user-btn {
-  background: linear-gradient(135deg, #667eea, #764ba2);
-  color: white;
-}
-
-.google-btn {
-  background: #fff;
-  color: #333;
-  font-weight: 600;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.google-btn::before {
-  content: "🔵";
-  margin-right: 8px;
-}
-
-.button-group button:hover {
-  transform: scale(1.05);
+/* Responsive */
+@media (max-width: 900px) {
+  .page {
+    flex-direction: column;
+  }
+  .left-section {
+    padding: 40px;
+    text-align: center;
+    align-items: center;
+  }
+  .illustration {
+    width: 60%;
+    margin: 0 auto;
+  }
+  .right-section {
+    padding: 30px 0;
+  }
+  .login-box,
+  .social-box {
+    width: 80%; /* adjust width for small screens */
+  }
 }
